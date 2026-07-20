@@ -21,28 +21,35 @@ addTask.addEventListener("click", () => {
   deleteBtn.innerText = "delete";
   task.appendChild(deleteBtn);
 
-
-  if ((textInput.value === "")) {
+  if (textInput.value === "") {
     alert("Please Add Task");
   } else {
     todoTask.appendChild(task);
   }
-  textInput.value =''
+  textInput.value = "";
 
-
-  
-  checkBtn.addEventListener('click',()=>{
-    if(li.classList.contains('lineThrough')){
-        li.classList.remove('lineThrough')
-        checkBtn.innerText = 'Check'
-    }else{
-        li.classList.add('lineThrough')
-        checkBtn.innerText = 'Uncheck'
+  checkBtn.addEventListener("click", () => {
+    if (li.classList.contains("lineThrough")) {
+      li.classList.remove("lineThrough");
+      checkBtn.innerText = "Check";
+    } else {
+      li.classList.add("lineThrough");
+      checkBtn.innerText = "Uncheck";
     }
+  });
 
-  })
+  deleteBtn.addEventListener("click", (e) => {
+    e.target.parentElement.remove();
+  });
 
-  deleteBtn.addEventListener('click',(e)=>{
-    e.target.parentElement.remove()
-  })
+
 });
+
+
+  const clearBtn = document.getElementById("clear");
+  clearBtn.addEventListener("click", () => {
+    const tasks = document.querySelectorAll(".task");
+    tasks.forEach((task) => {
+      task.remove();
+    });
+  });
